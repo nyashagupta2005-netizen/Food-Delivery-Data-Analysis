@@ -1,13 +1,17 @@
-# Food Delivery Operations Analytics
+
+
+
+
+# Food Delivery Data Analysis
 
 ## Project Overview
 
-This project analyses food delivery operations to understand order trends, restaurant performance, delivery efficiency and customer experience. It involves data cleaning, SQL-based business analysis, statistical analysis in Excel and dashboard development in Power BI.
+This project focuses on analysing food delivery data to understand order patterns, restaurant performance, delivery operations and customer experience. It involves data cleaning, SQL queries, statistical analysis using Excel and data visualisation through Power BI.
 
 ## Dataset Overview
 
-- **Total Records:** 21,321
-- **Total Columns:** 29
+- **Records:** 21,321
+- **Columns:** 29
 - **Restaurants:** 6
 - **Data Period:** September 10, 2024 – January 21, 2025
 
@@ -20,26 +24,23 @@ This project analyses food delivery operations to understand order trends, resta
 ## Project Workflow
 
 ### 1. Data Cleaning and Preparation
-- Explored and prepared the dataset using PostgreSQL.
 - Performed data cleaning and feature engineering.
-- Organised relevant variables for further analysis.
+- Prepared the dataset for further analysis using PostgreSQL.
 
 ### 2. SQL Analysis
-- Developed 15 SQL queries to investigate business and operational questions.
+- Developed 15 SQL queries to explore business-related questions.
 - Analysed order trends, restaurant performance, delivery delays, rider waiting time and customer-related metrics.
-- Used SQL to extract insights from the dataset.
 
-### 3. Statistical Analysis in Excel
-- Performed descriptive statistical analysis, including mean, median and standard deviation.
-- Used correlation and regression analysis to examine relationships between selected operational variables.
-- Applied Min–Max normalisation for geographical operational performance comparison.
+### 3. Statistical Analysis
+- Calculated descriptive statistics, including mean, median and standard deviation.
+- Performed correlation and regression analysis to examine relationships between operational variables.
+- Used Min–Max normalisation for geographical performance comparison.
 
 ### 4. Power BI Dashboard
-- Developed an interactive dashboard to visualise key operational metrics.
+- Created an interactive dashboard to visualise operational metrics.
 - Presented insights related to orders, restaurants, delivery performance and customer experience.
-- Used visualisations to make trends and comparisons easier to interpret.
 
-## Key Areas Explored
+## Key Areas of Analysis
 
 - Order and restaurant performance
 - Delivery time and operational delays
@@ -49,13 +50,12 @@ This project analyses food delivery operations to understand order trends, resta
 
 ## Project Outcome
 
-The project brings together SQL analysis, Excel-based statistical techniques and Power BI visualisation to examine food delivery operations. It demonstrates how data can be used to identify operational patterns, understand performance differences and support business decision-making.
+Combined SQL, Excel and Power BI to analyse food delivery operations, identify patterns and explore factors affecting operational performance.
 
 ## Repository Structure
 
 ```text
 Food-Delivery-Data-Analysis/
-│
 ├── Documentation/
 ├── SQL/
 ├── PowerBI/
@@ -65,14 +65,11 @@ Food-Delivery-Data-Analysis/
 
 ## Skills Demonstrated
 
-- SQL and PostgreSQL
+- PostgreSQL and SQL
 - Data Cleaning and Feature Engineering
 - Microsoft Excel
-- Statistical Analysis
-- Power BI and Data Visualisation
+- Descriptive and Statistical Analysis
+- Correlation and Regression
+- Power BI
+- Data Visualisation
 - Business Analysis
-- Operational Performance Analysis
-
-
-
-
