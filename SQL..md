@@ -1,988 +1,604 @@
-### **FOOD DELIVERY DATA ANALYSIS**
 
-#### **PostgreSQL ANALYSIS**
+-- ============================================================
+-- FOOD DELIVERY DATA ANALYSIS
+-- PostgreSQL
+-- ============================================================
 
 
+-- ============================================================
+-- 1. TABLE CREATION
+-- ============================================================
 
-create table food\_delivery\_order(
-
-Restaurant\_ID text,
-
-Restaurant\_name text,
-
-Subzone	text,
-
-City text,
-
-Order\_ID text,
-
-Order\_Placed\_At Timestamp,
-
-Order\_Status text,
-
-Delivery text,
-
-Distance text,
-
-Items\_in\_order text,
-
-Instructions text,
-
-Discount\_construct text,
-
-Bill\_subtotal numeric,
-
-Packaging\_charges numeric,
-
-Restaurant\_discount\_Promo	 numeric,
-
-Restaurant\_discount\_Flat\_offs numeric,
-
-Gold\_discount numeric,
-
-Brand\_pack\_discount numeric,
-
-Total numeric,
-
-Rating numeric,
-
-Review text,
-
-Cancellation\_Rejection\_reason text,
-
-Restaurant\_compensation\_Cancellation numeric,
-
-Restaurant\_penalty  numeric,
-
-KPT\_duration\_minutes numeric,
-
-Rider\_wait\_time\_minutes numeric,
-
-Order\_Ready\_Marked	 text,
-
-Customer\_complaint\_tag text,
-
-Customer\_ID text
-
+CREATE TABLE food_delivery_order (
+    Restaurant_ID text,
+    Restaurant_name text,
+    Subzone text,
+    City text,
+    Order_ID text,
+    Order_Placed_At timestamp,
+    Order_Status text,
+    Delivery text,
+    Distance text,
+    Items_in_order text,
+    Instructions text,
+    Discount_construct text,
+    Bill_subtotal numeric,
+    Packaging_charges numeric,
+    Restaurant_discount_Promo numeric,
+    Restaurant_discount_Flat_offs numeric,
+    Gold_discount numeric,
+    Brand_pack_discount numeric,
+    Total numeric,
+    Rating numeric,
+    Review text,
+    Cancellation_Rejection_reason text,
+    Restaurant_compensation_Cancellation numeric,
+    Restaurant_penalty numeric,
+    KPT_duration_minutes numeric,
+    Rider_wait_time_minutes numeric,
+    Order_Ready_Marked text,
+    Customer_complaint_tag text,
+    Customer_ID text
 );
 
-select\*from food\_delivery\_order;
 
+-- ============================================================
+-- 2. DATA EXPLORATION
+-- ============================================================
 
+SELECT *
+FROM food_delivery_order;
 
-##### DATA CLEANING:
 
+-- ============================================================
+-- 3. DATA CLEANING
+-- ============================================================
 
 
-Select Count(\*) As total\_rows
+-- 3.1 Total Number of Records
 
-from food\_delivery\_order;
+SELECT COUNT(*) AS total_rows
+FROM food_delivery_order;
 
 
-
-###### \--Duplicate Rows
-
-Select count(\*)as total rows,
-
-count(distinct row(Restaurant\_ID,
-
-Restaurant\_name ,
-
-Subzone	,
-
-City ,
-
-Order\_ID ,
-
-Order\_Status ,
-
-Delivery ,
-
-Distance ,
-
-Items\_in\_order ,
-
-Instructions ,
-
-Discount\_construct ,
-
-Bill\_subtotal ,
-
-Packaging\_charges ,
-
-Restaurant\_discount\_Promo,
-
-Restaurant\_discount\_Flat\_offs ,
-
-Gold\_discount ,
-
-Brand\_pack\_discount ,
-
-Total ,
-
-Rating ,
-
-Review ,
-
-Cancellation\_Rejection\_reason ,
-
-Restaurant\_compensation\_Cancellation ,
-
-Restaurant\_penalty ,
-
-KPT\_duration\_minutes ,
-
-Rider\_wait\_time\_minutes ,
-
-Order\_Ready\_Marked,
-
-Customer\_complaint\_tag ,
-
-Customer\_ID
-
-))as unique\_rows from food\_delivery\_order;
-
-
-
-
-
-
-
-###### \--Unique primary key
-
-select count(\*) as total\_rows,
-
-count(distinct order\_id) as unique\_order\_id
-
-from food\_delivery\_order;
-
-
-
-###### \--Null values
-
-SELECT COUNT(\*) FILTER (WHERE Restaurant\_ID IS NULL) AS Restaurant\_ID\_nulls,
-
-&#x20;COUNT(\*) FILTER (WHERE Restaurant\_name IS NULL) AS Restaurant\_name\_nulls,
-
-&#x20;COUNT(\*) FILTER (WHERE Subzone IS NULL) AS Subzone\_nulls,
-
-&#x20;COUNT(\*) FILTER (WHERE City IS NULL) AS City\_nulls,
-
-&#x20;COUNT(\*) FILTER (WHERE Order\_ID IS NULL) AS Order\_ID\_nulls,
-
-&#x20;COUNT(\*) FILTER (WHERE Order\_Placed\_At IS NULL) AS Order\_Placed\_At\_nulls,
-
-&#x20;COUNT(\*) FILTER (WHERE Order\_Status IS NULL) AS Order\_Status\_nulls,
-
-&#x20;COUNT(\*) FILTER (WHERE Delivery IS NULL) AS Delivery\_nulls,
-
-&#x20;COUNT(\*) FILTER (WHERE Distance IS NULL) AS Distance\_nulls,
-
-&#x20;COUNT(\*) FILTER (WHERE Items\_in\_order IS NULL) AS Items\_in\_order\_nulls,
-
-&#x20;COUNT(\*) FILTER (WHERE Instructions IS NULL) AS Instructions\_nulls,
-
-&#x20;COUNT(\*) FILTER (WHERE Discount\_construct IS NULL) AS Discount\_construct\_nulls,
-
-&#x20;COUNT(\*) FILTER (WHERE Bill\_subtotal IS NULL) AS Bill\_subtotal\_nulls,
-
-&#x20;COUNT(\*) FILTER (WHERE Packaging\_charges IS NULL) AS Packaging\_charges\_nulls,
-
-&#x20;COUNT(\*) FILTER (WHERE Restaurant\_discount\_Promo IS NULL) AS Promo\_discount\_nulls,
-
-&#x20;COUNT(\*) FILTER (WHERE Restaurant\_discount\_Flat\_offs IS NULL) AS Flat\_discount\_nulls,
-
-&#x20;COUNT(\*) FILTER (WHERE Gold\_discount IS NULL) AS Gold\_discount\_nulls,
-
-&#x20;COUNT(\*) FILTER (WHERE Brand\_pack\_discount IS NULL) AS Brand\_discount\_nulls,
-
-&#x20;COUNT(\*) FILTER (WHERE Total IS NULL) AS Total\_nulls,
-
-&#x20;COUNT(\*) FILTER (WHERE Rating IS NULL) AS Rating\_nulls,
-
-&#x20;COUNT(\*) FILTER (WHERE Review IS NULL) AS Review\_nulls,
-
-&#x20;COUNT(\*) FILTER (WHERE Cancellation\_Rejection\_reason IS NULL) AS Cancellation\_reason\_nulls,
-
-&#x20;COUNT(\*) FILTER (WHERE Restaurant\_compensation\_Cancellation IS NULL) AS Compensation\_nulls,
-
-&#x20;COUNT(\*) FILTER (WHERE Restaurant\_penalty IS NULL) AS Penalty\_nulls,
-
-&#x20;COUNT(\*) FILTER (WHERE KPT\_duration\_minutes IS NULL) AS KPT\_nulls,
-
-&#x20;COUNT(\*) FILTER (WHERE Rider\_wait\_time\_minutes IS NULL) AS Rider\_wait\_nulls,
-
-&#x20;COUNT(\*) FILTER (WHERE order\_ready\_marked IS NULL) AS order\_ready\_marked\_nulls,
-
-&#x20;COUNT(\*) FILTER (WHERE customer\_complaint\_tag IS NULL) AS customer\_complaint\_tag\_nulls,
-
-&#x20;COUNT(\*) FILTER (WHERE customer\_id IS NULL) AS customer\_id\_nulls
-
-&#x20;FROM food\_delivery\_order;
-
-##### 
-
-###### \--Distinct values
-
-
-
-select distinct city
-
-from food\_delivery\_order;
-
-
-
-select distinct subzone
-
-from food\_delivery\_order;
-
-
-
-select distinct restaurant\_name
-
-from food\_delivery\_order;
-
-
-
-select distinct delivery
-
-from food\_delivery\_order;
-
-
-
-select distinct customer\_complaint\_tag
-
-from food\_delivery\_order;
-
-
-
-###### \--Numeric range
-
-
+-- 3.2 Duplicate Row Check
 
 SELECT
-
-MIN(total),
-
-MAX(total),
-
-AVG(total)
-
-FROM food\_delivery\_order;
-
-
-
-###### \--Data range
-
-SELECT
-
-MIN(order\_placed\_at),
-
-MAX(order\_placed\_at)
-
-FROM food\_delivery\_order;
-
-
-
-SELECT
-
-MIN(rider\_wait\_time\_minutes),
-
-MAX(rider\_wait\_time\_minutes)
-
-FROM food\_delivery\_order;
-
-
-
-SELECT
-
-MIN(rating),
-
-MAX(rating)
-
-FROM food\_delivery\_order;
+    COUNT(*) AS total_rows,
+    COUNT(DISTINCT ROW(
+        Restaurant_ID,
+        Restaurant_name,
+        Subzone,
+        City,
+        Order_ID,
+        Order_Status,
+        Delivery,
+        Distance,
+        Items_in_order,
+        Instructions,
+        Discount_construct,
+        Bill_subtotal,
+        Packaging_charges,
+        Restaurant_discount_Promo,
+        Restaurant_discount_Flat_offs,
+        Gold_discount,
+        Brand_pack_discount,
+        Total,
+        Rating,
+        Review,
+        Cancellation_Rejection_reason,
+        Restaurant_compensation_Cancellation,
+        Restaurant_penalty,
+        KPT_duration_minutes,
+        Rider_wait_time_minutes,
+        Order_Ready_Marked,
+        Customer_complaint_tag,
+        Customer_ID
+    )) AS unique_rows
+FROM food_delivery_order;
 
 
+-- 3.3 Unique Order ID Check
 
 SELECT
-
-MIN(bill\_subtotal),
-
-MAX(bill\_subtotal)
-
-FROM food\_delivery\_order;
+    COUNT(*) AS total_rows,
+    COUNT(DISTINCT Order_ID) AS unique_order_id
+FROM food_delivery_order;
 
 
-
-###### \--Negative monetary values
-
-
-
-select \*from food\_delivery\_order
-
-where bill\_subtotal<0;
-
-
-
-select \*from food\_delivery\_order
-
-where total<0;
-
-
-
-###### \--check duplicates
+-- 3.4 Null Value Check
 
 SELECT
+    COUNT(*) FILTER (WHERE Restaurant_ID IS NULL) AS Restaurant_ID_nulls,
+    COUNT(*) FILTER (WHERE Restaurant_name IS NULL) AS Restaurant_name_nulls,
+    COUNT(*) FILTER (WHERE Subzone IS NULL) AS Subzone_nulls,
+    COUNT(*) FILTER (WHERE City IS NULL) AS City_nulls,
+    COUNT(*) FILTER (WHERE Order_ID IS NULL) AS Order_ID_nulls,
+    COUNT(*) FILTER (WHERE Order_Placed_At IS NULL) AS Order_Placed_At_nulls,
+    COUNT(*) FILTER (WHERE Order_Status IS NULL) AS Order_Status_nulls,
+    COUNT(*) FILTER (WHERE Delivery IS NULL) AS Delivery_nulls,
+    COUNT(*) FILTER (WHERE Distance IS NULL) AS Distance_nulls,
+    COUNT(*) FILTER (WHERE Items_in_order IS NULL) AS Items_in_order_nulls,
+    COUNT(*) FILTER (WHERE Instructions IS NULL) AS Instructions_nulls,
+    COUNT(*) FILTER (WHERE Discount_construct IS NULL) AS Discount_construct_nulls,
+    COUNT(*) FILTER (WHERE Bill_subtotal IS NULL) AS Bill_subtotal_nulls,
+    COUNT(*) FILTER (WHERE Packaging_charges IS NULL) AS Packaging_charges_nulls,
+    COUNT(*) FILTER (WHERE Restaurant_discount_Promo IS NULL) AS Promo_discount_nulls,
+    COUNT(*) FILTER (WHERE Restaurant_discount_Flat_offs IS NULL) AS Flat_discount_nulls,
+    COUNT(*) FILTER (WHERE Gold_discount IS NULL) AS Gold_discount_nulls,
+    COUNT(*) FILTER (WHERE Brand_pack_discount IS NULL) AS Brand_discount_nulls,
+    COUNT(*) FILTER (WHERE Total IS NULL) AS Total_nulls,
+    COUNT(*) FILTER (WHERE Rating IS NULL) AS Rating_nulls,
+    COUNT(*) FILTER (WHERE Review IS NULL) AS Review_nulls,
+    COUNT(*) FILTER (WHERE Cancellation_Rejection_reason IS NULL) AS Cancellation_reason_nulls,
+    COUNT(*) FILTER (WHERE Restaurant_compensation_Cancellation IS NULL) AS Compensation_nulls,
+    COUNT(*) FILTER (WHERE Restaurant_penalty IS NULL) AS Penalty_nulls,
+    COUNT(*) FILTER (WHERE KPT_duration_minutes IS NULL) AS KPT_nulls,
+    COUNT(*) FILTER (WHERE Rider_wait_time_minutes IS NULL) AS Rider_wait_nulls,
+    COUNT(*) FILTER (WHERE Order_Ready_Marked IS NULL) AS Order_ready_marked_nulls,
+    COUNT(*) FILTER (WHERE Customer_complaint_tag IS NULL) AS Customer_complaint_tag_nulls,
+    COUNT(*) FILTER (WHERE Customer_ID IS NULL) AS Customer_ID_nulls
+FROM food_delivery_order;
 
-&#x20;   restaurant\_id,
 
-&#x20;   restaurant\_name,
+-- 3.5 Distinct Values
 
-&#x20;   subzone,
+SELECT DISTINCT City
+FROM food_delivery_order;
 
-&#x20;   city,
+SELECT DISTINCT Subzone
+FROM food_delivery_order;
 
-&#x20;   order\_id,
+SELECT DISTINCT Restaurant_name
+FROM food_delivery_order;
 
-&#x20;   order\_placed\_at,
+SELECT DISTINCT Delivery
+FROM food_delivery_order;
 
-&#x20;   order\_status,
+SELECT DISTINCT Customer_complaint_tag
+FROM food_delivery_order;
 
-&#x20;   delivery,
 
-&#x20;   distance,
+-- 3.6 Numeric Range
 
-&#x20;   items\_in\_order,
+SELECT
+    MIN(Total),
+    MAX(Total),
+    AVG(Total)
+FROM food_delivery_order;
 
-&#x20;   instructions,
 
-&#x20;   discount\_construct,
+-- 3.7 Date Range
 
-&#x20;   bill\_subtotal,
+SELECT
+    MIN(Order_Placed_At),
+    MAX(Order_Placed_At)
+FROM food_delivery_order;
 
-&#x20;   packaging\_charges,
 
-&#x20;   restaurant\_discount\_promo,
+-- 3.8 Rider Waiting Time Range
 
-&#x20;   restaurant\_discount\_flat\_offs,
+SELECT
+    MIN(Rider_wait_time_minutes),
+    MAX(Rider_wait_time_minutes)
+FROM food_delivery_order;
 
-&#x20;   gold\_discount,
 
-&#x20;   brand\_pack\_discount,
+-- 3.9 Rating Range
 
-&#x20;   total,
+SELECT
+    MIN(Rating),
+    MAX(Rating)
+FROM food_delivery_order;
 
-&#x20;   rating,
 
-&#x20;   review,
+-- 3.10 Bill Subtotal Range
 
-&#x20;   cancellation\_rejection\_reason,
+SELECT
+    MIN(Bill_subtotal),
+    MAX(Bill_subtotal)
+FROM food_delivery_order;
 
-&#x20;   restaurant\_compensation\_cancellation,
 
-&#x20;   restaurant\_penalty,
+-- 3.11 Negative Monetary Values
 
-&#x20;   kpt\_duration\_minutes,
+SELECT *
+FROM food_delivery_order
+WHERE Bill_subtotal < 0;
 
-&#x20;   rider\_wait\_time\_minutes,
+SELECT *
+FROM food_delivery_order
+WHERE Total < 0;
 
-&#x20;   order\_ready\_marked,
 
-&#x20;   customer\_complaint\_tag,
+-- 3.12 Duplicate Record Verification
 
-&#x20;   customer\_id,
-
-&#x20;   COUNT(\*) AS duplicate\_count
-
-FROM food\_delivery\_order
-
+SELECT
+    Restaurant_ID,
+    Restaurant_name,
+    Subzone,
+    City,
+    Order_ID,
+    Order_Placed_At,
+    Order_Status,
+    Delivery,
+    Distance,
+    Items_in_order,
+    Instructions,
+    Discount_construct,
+    Bill_subtotal,
+    Packaging_charges,
+    Restaurant_discount_Promo,
+    Restaurant_discount_Flat_offs,
+    Gold_discount,
+    Brand_pack_discount,
+    Total,
+    Rating,
+    Review,
+    Cancellation_Rejection_reason,
+    Restaurant_compensation_Cancellation,
+    Restaurant_penalty,
+    KPT_duration_minutes,
+    Rider_wait_time_minutes,
+    Order_Ready_Marked,
+    Customer_complaint_tag,
+    Customer_ID,
+    COUNT(*) AS duplicate_count
+FROM food_delivery_order
 GROUP BY
+    Restaurant_ID,
+    Restaurant_name,
+    Subzone,
+    City,
+    Order_ID,
+    Order_Placed_At,
+    Order_Status,
+    Delivery,
+    Distance,
+    Items_in_order,
+    Instructions,
+    Discount_construct,
+    Bill_subtotal,
+    Packaging_charges,
+    Restaurant_discount_Promo,
+    Restaurant_discount_Flat_offs,
+    Gold_discount,
+    Brand_pack_discount,
+    Total,
+    Rating,
+    Review,
+    Cancellation_Rejection_reason,
+    Restaurant_compensation_Cancellation,
+    Restaurant_penalty,
+    KPT_duration_minutes,
+    Rider_wait_time_minutes,
+    Order_Ready_Marked,
+    Customer_complaint_tag,
+    Customer_ID
+HAVING COUNT(*) > 1;
+
+
+-- ============================================================
+-- 4. FEATURE ENGINEERING
+-- ============================================================
+
+
+-- 4.1 Total Discount
+
+ALTER TABLE food_delivery_order
+ADD COLUMN total_discount numeric;
+
+UPDATE food_delivery_order
+SET total_discount =
+    COALESCE(Restaurant_discount_Promo, 0)
+    + COALESCE(Restaurant_discount_Flat_offs, 0)
+    + COALESCE(Gold_discount, 0)
+    + COALESCE(Brand_pack_discount, 0);
+
+
+-- 4.2 Discount Percentage
+
+ALTER TABLE food_delivery_order
+ADD COLUMN discount_percentage numeric;
+
+UPDATE food_delivery_order
+SET discount_percentage =
+    ROUND(
+        (total_discount / NULLIF(Bill_subtotal, 0)) * 100,
+        2
+    );
+
+
+-- 4.3 Distance Category
+
+ALTER TABLE food_delivery_order
+ADD COLUMN distances_categories varchar(25);
+
+UPDATE food_delivery_order
+SET distances_categories =
+    CASE
+        WHEN TRIM(LOWER(Distance)) IN ('<1km', '<1')
+            THEN 'near'
+        WHEN CAST(
+            REPLACE(REPLACE(LOWER(Distance), 'km', ''), ' ', '')
+            AS numeric
+        ) < 2
+            THEN 'near'
+        WHEN CAST(
+            REPLACE(REPLACE(LOWER(Distance), 'km', ''), ' ', '')
+            AS numeric
+        ) BETWEEN 2 AND 5
+            THEN 'medium'
+        ELSE 'far'
+    END;
+
+
+-- 4.4 Order Value Category
+
+ALTER TABLE food_delivery_order
+ADD COLUMN order_value_category varchar(20);
+
+UPDATE food_delivery_order
+SET order_value_category =
+    CASE
+        WHEN Total < 300 THEN 'Low'
+        WHEN Total BETWEEN 300 AND 700 THEN 'Medium'
+        ELSE 'High'
+    END;
+
+
+-- 4.5 Order Hour
 
-&#x20;   restaurant\_id,
+ALTER TABLE food_delivery_order
+ADD COLUMN order_hour int;
 
-&#x20;   restaurant\_name,
+UPDATE food_delivery_order
+SET order_hour = EXTRACT(HOUR FROM Order_Placed_At);
 
-&#x20;   subzone,
 
-&#x20;   city,
+-- 4.6 Time Slot
 
-&#x20;   order\_id,
+ALTER TABLE food_delivery_order
+ADD COLUMN time_slot varchar(25);
 
-&#x20;   order\_placed\_at,
+UPDATE food_delivery_order
+SET time_slot =
+    CASE
+        WHEN order_hour BETWEEN 6 AND 11 THEN 'Breakfast'
+        WHEN order_hour BETWEEN 12 AND 15 THEN 'Lunch'
+        WHEN order_hour BETWEEN 16 AND 18 THEN 'Snacks'
+        WHEN order_hour BETWEEN 19 AND 23 THEN 'Dinner'
+        ELSE 'Late Night'
+    END;
 
-&#x20;   order\_status,
 
-&#x20;   delivery,
+-- 4.7 Complaint Flag
 
-&#x20;   distance,
+ALTER TABLE food_delivery_order
+ADD COLUMN complaint_flag varchar(5);
 
-&#x20;   items\_in\_order,
+UPDATE food_delivery_order
+SET complaint_flag =
+    CASE
+        WHEN Customer_complaint_tag IS NULL THEN 'No'
+        ELSE 'Yes'
+    END;
 
-&#x20;   instructions,
 
-&#x20;   discount\_construct,
+-- ============================================================
+-- 5. BUSINESS ANALYSIS
+-- ============================================================
 
-&#x20;   bill\_subtotal,
 
-&#x20;   packaging\_charges,
+-- Query 1: Restaurants with the Highest Average Kitchen Preparation Time (KPT)
 
-&#x20;   restaurant\_discount\_promo,
+SELECT
+    Restaurant_name,
+    AVG(KPT_duration_minutes) AS avg_kpt
+FROM food_delivery_order
+GROUP BY Restaurant_name
+ORDER BY avg_kpt DESC;
 
-&#x20;   restaurant\_discount\_flat\_offs,
 
-&#x20;   gold\_discount,
+-- Query 2: Restaurants with the Highest Average Rider Waiting Time
 
-&#x20;   brand\_pack\_discount,
+SELECT
+    Restaurant_name,
+    AVG(Rider_wait_time_minutes) AS avg_rider_wait
+FROM food_delivery_order
+GROUP BY Restaurant_name
+ORDER BY avg_rider_wait DESC;
 
-&#x20;   total,
 
-&#x20;   rating,
+-- Query 3: Restaurant Contributing the Most Revenue
 
-&#x20;   review,
-
-&#x20;   cancellation\_rejection\_reason,
-
-&#x20;   restaurant\_compensation\_cancellation,
-
-&#x20;   restaurant\_penalty,
-
-&#x20;   kpt\_duration\_minutes,
-
-&#x20;   rider\_wait\_time\_minutes,
-
-&#x20;   order\_ready\_marked,
-
-&#x20;   customer\_complaint\_tag,
-
-&#x20;   customer\_id
-
-HAVING COUNT(\*) > 1;
-
-
-
-
-
-###### \--FEATURE ENGINNERING
-
-
-
-\*\*1.\*\*Total discount:
-
-alter table food\_delivery\_order
-
-add column total\_discount numeric;
-
-update  food\_delivery\_order
-
-set total\_discount= coalesce(restaurant\_discount\_promo,0)
-
-+coalesce(restaurant\_discount\_flat\_offs,0)
-
-+coalesce(gold\_discount,0)
-
-+coalesce(brand\_pack\_discount,0);
-
-
-
-\*\*2.\*\*Discount percentage:
-
-ALTER TABLE food\_delivery\_order
-
-ADD COLUMN discount\_percentage NUMERIC;
-
-
-
-UPDATE food\_delivery\_order
-
-SET discount\_percentage =
-
-ROUND(
-
-(total\_discount /NULLIF (bill\_subtotal,0))
-
-\* 100,
-
-2
-
-);
-
-
-
-\*\*3.\*\*Distance category:
-
-alter table food\_delivery\_order
-
-add column distances\_categories varchar(25);
-
-
-
-
-
-UPDATE food\_delivery\_order
-
-SET distances\_categories =
-
-CASE
-
-&#x20;   WHEN TRIM(LOWER(distance)) IN ('<1km', '<1')
-
-&#x20;       THEN 'near'
-
-&#x20;   WHEN CAST(
-
-&#x20;       REPLACE(REPLACE(LOWER(distance), 'km', ''), ' ', '')
-
-&#x20;       AS NUMERIC
-
-&#x20;   ) < 2 THEN 'near'
-
-&#x20;   WHEN CAST(
-
-&#x20;       REPLACE(REPLACE(LOWER(distance), 'km', ''), ' ', '')
-
-&#x20;       AS NUMERIC
-
-&#x20;   ) BETWEEN 2 AND 5 THEN 'medium'
-
-&#x20;   ELSE 'far'
-
-END;
-
-
-
-\*\*4.\*\*ALTER TABLE food\_delivery\_order
-
-ADD COLUMN order\_value\_category VARCHAR(20);
-
-
-
-UPDATE food\_delivery\_order
-
-SET order\_value\_category =
-
-CASE
-
-When total < 300 THEN 'Low'
-
-When total BETWEEN 300 and 700 THEN 'Medium'
-
-else 'High'
-
-End;
-
-
-
-
-
-\*\*5.\*\*ALTER TABLE food\_delivery\_order
-
-ADD COLUMN order\_hour INT;
-
-
-
-UPDATE food\_delivery\_order
-
-SET order\_hour = EXTRACT(HOUR FROM order\_placed\_at);
-
-
-
-
-
-\*\*6.\*\*Alter table food\_delivery\_order
-
-add column time\_slot varchar(25);
-
-update food\_delivery\_order
-
-set time\_slot=
-
-case
-
-WHEN order\_hour BETWEEN 6 AND 11 THEN 'Breakfast'
-
-WHEN order\_hour BETWEEN 12 AND 15 THEN 'Lunch'
-
-WHEN order\_hour BETWEEN 16 AND 18 THEN 'Snacks'
-
-WHEN order\_hour BETWEEN 19 AND 23 THEN 'Dinner'
-
-ELSE 'Late Night'
-
-END;
-
-
-
-\*\*7.\*\*COMPLAINT FLAG:
-
-ALTER TABLE food\_delivery\_order
-
-ADD COLUMN complaint\_flag VARCHAR(5);
-
-
-
-UPDATE food\_delivery\_order
-
-SET complaint\_flag =
-
-CASE
-
-WHEN customer\_complaint\_tag IS NULL THEN 'No'
-
-ELSE 'Yes'
-
-END;
-
-
-
-##### Business Analysis:
-
-1.Which retaurants have highest average kitchen preparation time(KPT).
-
-&#x20;Select
-
-&#x20;restaurant\_name,
-
-&#x20;avg(kpt\_duration\_minutes)as avg\_kpt
-
-&#x20;from food\_delivery\_order
-
-&#x20;group by restaurant\_name
-
-&#x20;order by avg\_kpt desc;
-
-
-
-&#x20;2.Which restaurants have the highest average rider waiting time before pickup?
-
-&#x20;Select
-
-&#x20;restaurant\_name,
-
-&#x20;avg(rider\_wait\_time\_minutes)as avg\_rider\_wait
-
-&#x20;from food\_delivery\_order
-
-&#x20;group by restaurant\_name
-
-&#x20;order by avg\_rider\_wait desc;
-
-
-
-
-
-3.Which restaurant contribute  the most revenue?
-
-with revenue\_cte as(
-
-select
-
-restaurant\_name,
-
-sum(total)as revenue
-
-from food\_delivery\_order
-
-group by restaurant\_name
-
+WITH revenue_cte AS (
+    SELECT
+        Restaurant_name,
+        SUM(Total) AS revenue
+    FROM food_delivery_order
+    GROUP BY Restaurant_name
 )
 
-select
-
-dense\_rank()over(order by revenue desc)as revenue\_rank,
-
-restaurant\_name,revenue
-
-from revenue\_cte
-
-order by revenue desc limit 1;
+SELECT
+    DENSE_RANK() OVER (ORDER BY revenue DESC) AS revenue_rank,
+    Restaurant_name,
+    revenue
+FROM revenue_cte
+ORDER BY revenue DESC
+LIMIT 1;
 
 
+-- Query 4: Restaurants with the Highest Number of Correctly Marked Ready Orders
 
-4.Which restuarants  have the highest number of correctly marked ready orders?
-
-select
-
-restaurant\_name,
-
-count(\*)as ready\_orders
-
-from food\_delivery\_order
-
-WHERE LOWER(TRIM(order\_ready\_marked)) = 'correctly'
-
-group by restaurant\_name
-
-order by ready\_orders desc;
+SELECT
+    Restaurant_name,
+    COUNT(*) AS ready_orders
+FROM food_delivery_order
+WHERE LOWER(TRIM(Order_Ready_Marked)) = 'correctly'
+GROUP BY Restaurant_name
+ORDER BY ready_orders DESC;
 
 
+-- Query 5: Rank Restaurants Based on Total Revenue
 
-5.Rank restuarnat based on total revenue generated.
-
-WITH revenue AS
-
-(
-
-SELECT restaurant\_name,
-
-&#x20;      SUM(total) AS revenue
-
-FROM food\_delivery\_order
-
-GROUP BY restaurant\_name
-
+WITH revenue AS (
+    SELECT
+        Restaurant_name,
+        SUM(Total) AS revenue
+    FROM food_delivery_order
+    GROUP BY Restaurant_name
 )
 
-
-
-SELECT \*,
-
-DENSE\_RANK() OVER(ORDER BY revenue DESC) AS restaurant\_rank
-
+SELECT
+    *,
+    DENSE_RANK() OVER (ORDER BY revenue DESC) AS restaurant_rank
 FROM revenue;
 
 
-
-6.Restaurant offering highest effective discount.
-
-select
-
-restaurant\_name,
-
-ROUND(100.0\*SUM(Coalesce(total\_discount,0))/nullif(sum(bill\_subtotal),0),2)
-
-as effective\_discount\_pct
-
-from food\_delivery\_order
-
-group by restaurant\_name
-
-order by effective\_discount\_pct desc;
-
-
-
-7.Restaurant receiving customer complaints.
-
-select
-
-restaurant\_name,
-
-count(
-
-case
-
-when customer\_complaint\_tag is not  null then 1
-
-end
-
-) as customer\_complaints
-
-from food\_delivery\_order
-
-group by restaurant\_name
-
-order by customer\_complaints desc;
-
-
-
-8.Restaurant with highest penalty.
-
-select restaurant\_name,
-
-sum(coalesce(restaurant\_penalty,0))as total\_penalty
-
-from food\_delivery\_order
-
-group by restaurant\_name
-
-order by total\_penalty desc;
-
-
-
-9.Restaurant where rider wait time exceeds 10 minutes.
-
-Select
-
-restaurant\_name,
-
-count(\*)as order\_exceeding\_10min
-
-from food\_delivery\_order
-
-where rider\_wait\_time\_minutes > 10
-
-group by restaurant\_name
-
-order by order\_exceeding\_10min desc;
-
-
-
-
-
-10.Prepare restaurants level KPT and rider waiting-time metrics for relationship analysis.
-
-select
-
-restaurant\_name,
-
-round(avg(kpt\_duration\_minutes),2)as avg\_kpt,
-
-round(avg(rider\_wait\_time\_minutes),2)as avg\_rider\_wait
-
-from food\_delivery\_order
-
-group by restaurant\_name
-
-order by avg\_kpt desc;
-
-
-
-11.Which hour of day receives the highest number of orders?
-
-&#x20;select
-
-&#x20;extract(hour from order\_placed\_at)as order\_hour,
-
-&#x20;count(\*)as total\_orders
-
-&#x20;from food\_delivery\_order
-
-&#x20;group by extract(hour from order\_placed\_at)
-
-&#x20;order by total\_orders desc;
-
-&#x20;
-
-&#x20;
-
-12.Prepare discount and order value metrics for relationship analysis.
-
-&#x20;
-
-&#x20;WITH order\_discount AS (
-
-&#x20;   SELECT
-
-&#x20;       total,
-
-&#x20;       COALESCE(restaurant\_discount\_promo, 0)
-
-&#x20;       + COALESCE(restaurant\_discount\_flat\_offs, 0)
-
-&#x20;       + COALESCE(gold\_discount, 0)
-
-&#x20;       + COALESCE(brand\_pack\_discount, 0) AS total\_discount
-
-&#x20;   FROM food\_delivery\_order
-
+-- Query 6: Restaurants Offering the Highest Effective Discount
+
+SELECT
+    Restaurant_name,
+    ROUND(
+        100.0 * SUM(COALESCE(total_discount, 0))
+        / NULLIF(SUM(Bill_subtotal), 0),
+        2
+    ) AS effective_discount_pct
+FROM food_delivery_order
+GROUP BY Restaurant_name
+ORDER BY effective_discount_pct DESC;
+
+
+-- Query 7: Restaurants Receiving Customer Complaints
+
+SELECT
+    Restaurant_name,
+    COUNT(
+        CASE
+            WHEN Customer_complaint_tag IS NOT NULL THEN 1
+        END
+    ) AS customer_complaints
+FROM food_delivery_order
+GROUP BY Restaurant_name
+ORDER BY customer_complaints DESC;
+
+
+-- Query 8: Restaurants with the Highest Penalty
+
+SELECT
+    Restaurant_name,
+    SUM(COALESCE(Restaurant_penalty, 0)) AS total_penalty
+FROM food_delivery_order
+GROUP BY Restaurant_name
+ORDER BY total_penalty DESC;
+
+
+-- Query 9: Restaurants Where Rider Waiting Time Exceeds 10 Minutes
+
+SELECT
+    Restaurant_name,
+    COUNT(*) AS order_exceeding_10min
+FROM food_delivery_order
+WHERE Rider_wait_time_minutes > 10
+GROUP BY Restaurant_name
+ORDER BY order_exceeding_10min DESC;
+
+
+-- Query 10: Restaurant-Level KPT and Rider Waiting-Time Metrics
+
+SELECT
+    Restaurant_name,
+    ROUND(AVG(KPT_duration_minutes), 2) AS avg_kpt,
+    ROUND(AVG(Rider_wait_time_minutes), 2) AS avg_rider_wait
+FROM food_delivery_order
+GROUP BY Restaurant_name
+ORDER BY avg_kpt DESC;
+
+
+-- Query 11: Hour of the Day with the Highest Number of Orders
+
+SELECT
+    EXTRACT(HOUR FROM Order_Placed_At) AS order_hour,
+    COUNT(*) AS total_orders
+FROM food_delivery_order
+GROUP BY EXTRACT(HOUR FROM Order_Placed_At)
+ORDER BY total_orders DESC;
+
+
+-- Query 12: Discount and Order Value Metrics for Relationship Analysis
+
+WITH order_discount AS (
+    SELECT
+        Total,
+        COALESCE(Restaurant_discount_Promo, 0)
+        + COALESCE(Restaurant_discount_Flat_offs, 0)
+        + COALESCE(Gold_discount, 0)
+        + COALESCE(Brand_pack_discount, 0) AS total_discount
+    FROM food_delivery_order
 )
 
 SELECT
-
-&#x20;   CASE
-
-&#x20;       WHEN total\_discount = 0 THEN 'No discount'
-
-&#x20;       WHEN total\_discount < 50 THEN 'Low discount'
-
-&#x20;       WHEN total\_discount < 100 THEN 'Medium discount'
-
-&#x20;       ELSE 'High discount'
-
-&#x20;   END AS discount\_band,
-
-&#x20;   COUNT(\*) AS order\_count,
-
-&#x20;   ROUND(AVG(total\_discount), 2) AS avg\_discount,
-
-&#x20;   ROUND(AVG(total), 2) AS avg\_order\_value
-
-FROM order\_discount
-
-GROUP BY discount\_band
-
+    CASE
+        WHEN total_discount = 0 THEN 'No discount'
+        WHEN total_discount < 50 THEN 'Low discount'
+        WHEN total_discount < 100 THEN 'Medium discount'
+        ELSE 'High discount'
+    END AS discount_band,
+    COUNT(*) AS order_count,
+    ROUND(AVG(total_discount), 2) AS avg_discount,
+    ROUND(AVG(Total), 2) AS avg_order_value
+FROM order_discount
+GROUP BY discount_band
 ORDER BY
-
-&#x20;   CASE
-
-&#x20;       WHEN discount\_band = 'No discount' THEN 1
-
-&#x20;       WHEN discount\_band = 'Low discount' THEN 2
-
-&#x20;       WHEN discount\_band = 'Medium discount' THEN 3
-
-&#x20;       ELSE 4
-
-&#x20;   END;
+    CASE
+        WHEN discount_band = 'No discount' THEN 1
+        WHEN discount_band = 'Low discount' THEN 2
+        WHEN discount_band = 'Medium discount' THEN 3
+        ELSE 4
+    END;
 
 
-
-13\. which subzone generates the highest total revenue?
-
-select
-
-subzone,
-
-round(sum(total),2)as
-
-total\_revenue
-
-from food\_delivery\_order
-
-group by subzone
-
-order by total\_revenue desc;
-
-
-
-
-
-14\. Determining Monthly order trend.
-
-select
-
-Date\_trunc('month' , order\_placed\_at)as month,
-
-count(\*)total\_orders
-
-from food\_delivery\_order
-
-group by Date\_trunc('month',order\_placed\_at)
-
-order by month;
-
-
-
-&#x20;15.Restaurant performance classification
+-- Query 13: Subzone Generating the Highest Total Revenue
 
 SELECT
+    Subzone,
+    ROUND(SUM(Total), 2) AS total_revenue
+FROM food_delivery_order
+GROUP BY Subzone
+ORDER BY total_revenue DESC;
 
-restaurant\_name,
 
-ROUND(AVG(rating),2) AS avg\_rating,
+-- Query 14: Monthly Order Trend
 
-ROUND(AVG(kpt\_duration\_minutes),2) AS avg\_kpt,
+SELECT
+    DATE_TRUNC('month', Order_Placed_At) AS month,
+    COUNT(*) AS total_orders
+FROM food_delivery_order
+GROUP BY DATE_TRUNC('month', Order_Placed_At)
+ORDER BY month;
 
-CASE
 
-WHEN AVG(rating)>=4.5
+-- Query 15: Restaurant Performance Classification
 
-AND AVG(kpt\_duration\_minutes)<=15
+SELECT
+    Restaurant_name,
+    ROUND(AVG(Rating), 2) AS avg_rating,
+    ROUND(AVG(KPT_duration_minutes), 2) AS avg_kpt,
+    CASE
+        WHEN AVG(Rating) >= 4.5
+             AND AVG(KPT_duration_minutes) <= 15
+            THEN 'Excellent'
+        WHEN AVG(Rating) >= 4
+             AND AVG(KPT_duration_minutes) <= 15
+            THEN 'Good'
+        ELSE 'Needs Improvement'
+    END AS performance
+FROM food_delivery_order
+GROUP BY Restaurant_name
+ORDER BY avg_rating DESC;
 
-THEN 'Excellent'
 
-WHEN AVG(rating)>=4
-
-AND AVG(KPT\_duration\_minutes)<=15
-
-THEN 'Good'
-
-ELSE 'Needs Improvement'
-
-END AS performance
-
-FROM food\_delivery\_order
-
-GROUP BY restaurant\_name
-
-ORDER BY avg\_rating DESC;
-
+-- ============================================================
+-- END OF FOOD DELIVERY DATA ANALYSIS
+-- ============================================================
